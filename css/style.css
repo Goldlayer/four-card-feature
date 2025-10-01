@@ -1,0 +1,111 @@
+*{
+    margin: 0;
+    padding: o;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    min-height: 100vh;
+    margin: 20px;
+}
+.container{
+    display: grid;
+    grid-template-areas: 
+    "left middle right";
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 80%;
+    margin: 40px 0;
+    gap: 30px;
+}
+.left, .right, .top, .down{
+    display: grid;
+    padding: 40px;
+    border-radius: 5px;
+    border: 1px solid rgba(227, 215, 215, 0.756);
+    box-shadow: 0 2px 10px grey;
+}
+.left p, .right p, .top p, .down p{
+    opacity: 0.5;
+}
+.left, .right{
+    align-self: center;
+}
+.left{
+    grid-area: left;
+    border-top: 4px solid rgb(113, 206, 214);
+}
+.right{
+    grid-area: right;
+    border-top: 4px solid blue;
+}
+.middle{
+    display: grid;
+    grid-area: middle;
+    grid-template-areas: 
+    "top"
+    "down";
+    row-gap: 30px;
+}
+.top{
+    grid-area: top;
+    border-top: 4px solid red;
+}
+.down{
+    grid-area: down;
+    border-top: 4px solid yellow;
+    padding: 40px;
+}
+.icon-holder{
+    justify-self: self-end;
+    margin-top: 25px;
+}
+h2{
+    margin-bottom: 20px;
+}
+h1 span{
+    opacity: 0.5;
+}
+.heading{
+    width: 32%;
+    padding: 0 40px 0 40px;
+}
+.heading p, .heading h1{
+    text-align: center;
+}
+@media(max-width: 1000px){
+    .container{
+        width: 100%;
+    }
+
+}
+@media (max-width:768px){
+    body{
+        margin: 10px;
+    }
+    .container{
+        grid-template-areas: 
+        "left"
+        "middle"
+        "right";
+        grid-template-columns: 1fr;
+        width: 500px;
+        margin: 20px 0;
+    }
+    .heading{
+        width: 500px;
+    }
+    .heading p{
+        margin-top: 20px;
+        font-size:28px;
+    }
+     .heading h1, .heading p{
+       text-align: start; 
+    }
+    .left, .right, .top, .down{
+        margin: 0 40px;
+    }
+}
